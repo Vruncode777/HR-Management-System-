@@ -7,7 +7,8 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "employees")
-public class Employee {
+public class
+Employee {
 
     @Id
     @Column(name = "employee_id",
