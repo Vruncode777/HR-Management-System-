@@ -2,37 +2,33 @@
 package com.hrmanagement.hr.entity;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "departments")
 public class Department {
 
     @Id
-    @Column(name = "department_id")
-    private Integer departmentId;
+    @Column(name = "department_id", precision = 4, scale = 0)
+    private BigDecimal departmentId;
 
-    @Column(name = "department_name",
-            nullable = false,
-            length = 30)
+    @Column(name = "department_name", nullable = false, length = 30)
     private String departmentName;
 
-    @Column(name = "manager_id")
-    private Integer managerId;
+    @Column(name = "manager_id", precision = 6, scale = 0)
+    private BigDecimal managerId;
 
-    @Column(name = "location_id")
-    private Integer locationId;
+    @Column(name = "location_id", precision = 4, scale = 0)
+    private BigDecimal locationId;
 
-    // Default constructor
     public Department() {
     }
 
-    // Getters and Setters
-
-    public Integer getDepartmentId() {
+    public BigDecimal getDepartmentId() {
         return departmentId;
     }
 
-    public void setDepartmentId(Integer departmentId) {
+    public void setDepartmentId(BigDecimal departmentId) {
         this.departmentId = departmentId;
     }
 
@@ -44,19 +40,19 @@ public class Department {
         this.departmentName = departmentName;
     }
 
-    public Integer getManagerId() {
+    public BigDecimal getManagerId() {
         return managerId;
     }
 
-    public void setManagerId(Integer managerId) {
+    public void setManagerId(BigDecimal managerId) {
         this.managerId = managerId;
     }
 
-    public Integer getLocationId() {
+    public BigDecimal getLocationId() {
         return locationId;
     }
 
-    public void setLocationId(Integer locationId) {
+    public void setLocationId(BigDecimal locationId) {
         this.locationId = locationId;
     }
 }

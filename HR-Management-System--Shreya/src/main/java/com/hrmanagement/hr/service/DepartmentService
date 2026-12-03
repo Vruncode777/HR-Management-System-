@@ -1,0 +1,55 @@
+
+package com.hrmanagement.hr.service;
+
+import com.hrmanagement.hr.entity.Department;
+import com.hrmanagement.hr.exception.ResourceNotFoundException;
+import com.hrmanagement.hr.repository.DepartmentRepository;
+
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+@Service
+public class DepartmentService {
+
+    private final DepartmentRepository repository;
+
+    public DepartmentService(DepartmentRepository repository) {
+        this.repository = repository;
+    }
+
+    // Get all departments
+    public List<Department> findAll() {
+        return repository.findAll();
+    }
+
+    // Find department by ID
+    public Department findById(BigDecimal id) {
+        return repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Department", id));
+    }
+
+    // Add new department
+    public Department create(Department entity) {
+        return repository.save(entity);
+    }
+
+    // Update department
+    public Department update(BigDecimal id, Department entity) {
+        Department existing = findById(id);
+
+        existing.setDepartmentName(entity.getDepartmentName());
+        existing.setManagerId(entity.getManagerId());
+        existing.setLocationId(entity.getLocationId());
+
+        return repository.save(existing);
+    }
+
+    // Delete department
+    public void delete(BigDecimal id) {
+        Department existing = findById(id);
+        repository.delete(existing);
+    }
+}
