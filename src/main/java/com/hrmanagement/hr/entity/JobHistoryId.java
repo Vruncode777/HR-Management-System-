@@ -1,35 +1,30 @@
 
 package com.hrmanagement.hr.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Embeddable;
-
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
 
-@Embeddable
 public class JobHistoryId implements Serializable {
 
-    @Column(name = "employee_id")
-    private Long employeeId;
+    private BigDecimal employeeId;
 
-    @Column(name = "start_date")
     private LocalDate startDate;
 
     public JobHistoryId() {
     }
 
-    public JobHistoryId(Long employeeId, LocalDate startDate) {
+    public JobHistoryId(BigDecimal employeeId, LocalDate startDate) {
         this.employeeId = employeeId;
         this.startDate = startDate;
     }
 
-    public Long getEmployeeId() {
+    public BigDecimal getEmployeeId() {
         return employeeId;
     }
 
-    public void setEmployeeId(Long employeeId) {
+    public void setEmployeeId(BigDecimal employeeId) {
         this.employeeId = employeeId;
     }
 
@@ -42,11 +37,17 @@ public class JobHistoryId implements Serializable {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof JobHistoryId)) return false;
+    public boolean equals(Object object) {
 
-        JobHistoryId that = (JobHistoryId) o;
+        if (this == object) {
+            return true;
+        }
+
+        if (!(object instanceof JobHistoryId)) {
+            return false;
+        }
+
+        JobHistoryId that = (JobHistoryId) object;
 
         return Objects.equals(employeeId, that.employeeId)
                 && Objects.equals(startDate, that.startDate);
@@ -57,3 +58,4 @@ public class JobHistoryId implements Serializable {
         return Objects.hash(employeeId, startDate);
     }
 }
+
