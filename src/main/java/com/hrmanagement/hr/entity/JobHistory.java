@@ -2,51 +2,48 @@
 package com.hrmanagement.hr.entity;
 
 import jakarta.persistence.*;
-
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "job_history")
+@IdClass(JobHistoryId.class)
 public class JobHistory {
 
-    @EmbeddedId
-    private JobHistoryId id;
+    @Id
+    @Column(name = "employee_id", precision = 6, scale = 0)
+    private BigDecimal employeeId;
+
+    @Id
+    @Column(name = "start_date", nullable = false)
+    private LocalDate startDate;
 
     @Column(name = "end_date", nullable = false)
     private LocalDate endDate;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "employee_id", referencedColumnName = "employee_id",
-            insertable = false, updatable = false)
-    private Employee employee;
+    @Column(name = "job_id", nullable = false, length = 10)
+    private String jobId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "job_id", referencedColumnName = "job_id",
-            nullable = false)
-    private Job job;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "department_id",
-            referencedColumnName = "department_id")
-    private Department department;
+    @Column(name = "department_id", precision = 4, scale = 0)
+    private BigDecimal departmentId;
 
     public JobHistory() {
     }
 
-    public JobHistory(JobHistoryId id, LocalDate endDate,
-                      Job job, Department department) {
-        this.id = id;
-        this.endDate = endDate;
-        this.job = job;
-        this.department = department;
+    public BigDecimal getEmployeeId() {
+        return employeeId;
     }
 
-    public JobHistoryId getId() {
-        return id;
+    public void setEmployeeId(BigDecimal employeeId) {
+        this.employeeId = employeeId;
     }
 
-    public void setId(JobHistoryId id) {
-        this.id = id;
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
     }
 
     public LocalDate getEndDate() {
@@ -57,23 +54,19 @@ public class JobHistory {
         this.endDate = endDate;
     }
 
-    public Employee getEmployee() {
-        return employee;
+    public String getJobId() {
+        return jobId;
     }
 
-    public Job getJob() {
-        return job;
+    public void setJobId(String jobId) {
+        this.jobId = jobId;
     }
 
-    public void setJob(Job job) {
-        this.job = job;
+    public BigDecimal getDepartmentId() {
+        return departmentId;
     }
 
-    public Department getDepartment() {
-        return department;
-    }
-
-    public void setDepartment(Department department) {
-        this.department = department;
+    public void setDepartmentId(BigDecimal departmentId) {
+        this.departmentId = departmentId;
     }
 }
