@@ -56,4 +56,3 @@ public class Department {
         this.locationId = locationId;
     }
 }
-
