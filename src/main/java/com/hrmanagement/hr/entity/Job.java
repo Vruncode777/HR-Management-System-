@@ -1,10 +1,7 @@
+
 package com.hrmanagement.hr.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
@@ -12,10 +9,10 @@ import java.math.BigDecimal;
 public class Job {
 
     @Id
-    @Column(name = "job_id", length = 10, nullable = false)
+    @Column(name = "job_id", nullable = false, length = 10)
     private String jobId;
 
-    @Column(name = "job_title", length = 35, nullable = false)
+    @Column(name = "job_title", nullable = false, length = 35)
     private String jobTitle;
 
     @Column(name = "min_salary", precision = 6, scale = 0)
@@ -24,20 +21,8 @@ public class Job {
     @Column(name = "max_salary", precision = 6, scale = 0)
     private BigDecimal maxSalary;
 
-    // Default constructor
     public Job() {
     }
-
-    // Parameterized constructor
-    public Job(String jobId, String jobTitle,
-               BigDecimal minSalary, BigDecimal maxSalary) {
-        this.jobId = jobId;
-        this.jobTitle = jobTitle;
-        this.minSalary = minSalary;
-        this.maxSalary = maxSalary;
-    }
-
-    // Getters and setters
 
     public String getJobId() {
         return jobId;
