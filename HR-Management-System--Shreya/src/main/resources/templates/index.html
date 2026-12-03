@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HR Management System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" href="/css/styles.css">
+</head>
+<body>
+<main class="container">
+    <span class="eyebrow">PEOPLE OPERATIONS</span>
+    <h1>HR Management System</h1>
+    <p>Manage your organization through the HR REST API.</p>
+    <section class="resources">
+        <a href="/api/employees">Employees <span>?</span></a>
+        <a href="/api/departments">Departments <span>?</span></a>
+        <a href="/api/jobs">Jobs <span>?</span></a>
+        <a href="/api/locations">Locations <span>?</span></a>
+        <a href="/api/countries">Countries <span>?</span></a>
+        <a href="/api/regions">Regions <span>?</span></a>
+        <a href="/api/job-history">Job history <span>?</span></a>
+    </section>
+</main>
+</body>
+</html>
