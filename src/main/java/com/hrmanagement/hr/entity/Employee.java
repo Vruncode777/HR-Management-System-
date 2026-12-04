@@ -7,23 +7,19 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "employees")
-public class
-Employee {
+public class Employee {
 
     @Id
-    @Column(name = "employee_id",
-            precision = 6, scale = 0)
+    @Column(name = "employee_id", precision = 6, scale = 0)
     private BigDecimal employeeId;
 
     @Column(name = "first_name", length = 20)
     private String firstName;
 
-    @Column(name = "last_name",
-            nullable = false, length = 25)
+    @Column(name = "last_name", nullable = false, length = 25)
     private String lastName;
 
-    @Column(name = "email",
-            nullable = false, unique = true, length = 25)
+    @Column(name = "email", nullable = false, unique = true, length = 25)
     private String email;
 
     @Column(name = "phone_number", length = 20)
@@ -32,8 +28,7 @@ Employee {
     @Column(name = "hire_date", nullable = false)
     private LocalDate hireDate;
 
-    @Column(name = "job_id",
-            nullable = false, length = 10)
+    @Column(name = "job_id", nullable = false, length = 10)
     private String jobId;
 
     @Column(name = "salary", precision = 8, scale = 2)
