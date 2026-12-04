@@ -61,25 +61,4 @@ public class JobHistoryService {
 
         return repository.save(entity);
     }
-
-    // Update job history
-    public JobHistory update(
-            BigDecimal employeeId,
-            LocalDate startDate,
-            JobHistory entity) {
-
-        JobHistory existing = findById(employeeId, startDate);
-
-        existing.setEndDate(entity.getEndDate());
-        existing.setJobId(entity.getJobId());
-        existing.setDepartmentId(entity.getDepartmentId());
-
-        return repository.save(existing);
-    }
-
-    // Delete job history
-    public void delete(BigDecimal employeeId, LocalDate startDate) {
-        JobHistory existing = findById(employeeId, startDate);
-        repository.delete(existing);
-    }
 }
