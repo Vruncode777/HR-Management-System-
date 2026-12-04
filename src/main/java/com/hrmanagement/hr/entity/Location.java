@@ -1,53 +1,40 @@
+
 package com.hrmanagement.hr.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "locations")
 public class Location {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "location_id")
-    private Integer locationId;
+    @Column(name = "location_id", precision = 4, scale = 0)
+    private BigDecimal locationId;
 
-    @Size(max = 40)
     @Column(name = "street_address", length = 40)
     private String streetAddress;
 
-    @Size(max = 12)
     @Column(name = "postal_code", length = 12)
     private String postalCode;
 
-    @NotBlank
-    @Size(max = 30)
     @Column(name = "city", nullable = false, length = 30)
     private String city;
 
-    @Size(max = 25)
     @Column(name = "state_province", length = 25)
     private String stateProvince;
 
-    @NotBlank
-    @Size(min = 2, max = 2)
-    @Column(name = "country_id", nullable = false, length = 2)
+    @Column(name = "country_id", length = 4)
     private String countryId;
 
     public Location() {
     }
 
-    public Integer getLocationId() {
+    public BigDecimal getLocationId() {
         return locationId;
     }
 
-    public void setLocationId(Integer locationId) {
+    public void setLocationId(BigDecimal locationId) {
         this.locationId = locationId;
     }
 
