@@ -9,7 +9,6 @@ import java.util.Objects;
 public class JobHistoryId implements Serializable {
 
     private BigDecimal employeeId;
-
     private LocalDate startDate;
 
     public JobHistoryId() {
@@ -37,17 +36,16 @@ public class JobHistoryId implements Serializable {
     }
 
     @Override
-    public boolean equals(Object object) {
-
-        if (this == object) {
+    public boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
 
-        if (!(object instanceof JobHistoryId)) {
+        if (!(obj instanceof JobHistoryId)) {
             return false;
         }
 
-        JobHistoryId that = (JobHistoryId) object;
+        JobHistoryId that = (JobHistoryId) obj;
 
         return Objects.equals(employeeId, that.employeeId)
                 && Objects.equals(startDate, that.startDate);
@@ -58,4 +56,3 @@ public class JobHistoryId implements Serializable {
         return Objects.hash(employeeId, startDate);
     }
 }
-

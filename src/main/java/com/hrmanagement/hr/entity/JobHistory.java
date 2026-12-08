@@ -11,7 +11,7 @@ import java.time.LocalDate;
 public class JobHistory {
 
     @Id
-    @Column(name = "employee_id", precision = 6, scale = 0)
+    @Column(name = "employee_id", precision = 6, scale = 0, nullable = false)
     private BigDecimal employeeId;
 
     @Id

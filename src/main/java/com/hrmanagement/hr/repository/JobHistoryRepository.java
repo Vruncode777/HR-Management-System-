@@ -16,33 +16,16 @@ import java.util.Optional;
 public interface JobHistoryRepository
         extends JpaRepository<JobHistory, JobHistoryId> {
 
-    // Employee job history
-    List<JobHistory> findByEmployeeId(
-            BigDecimal employeeId
-    );
+    List<JobHistory> findByEmployeeId(BigDecimal employeeId);
 
-    // Employee job history in descending date order
     List<JobHistory> findByEmployeeIdOrderByStartDateDesc(
-            BigDecimal employeeId
-    );
+            BigDecimal employeeId);
 
-    // Search history by department
-    List<JobHistory> findByDepartmentId(
-            BigDecimal departmentId
-    );
+    List<JobHistory> findByDepartmentId(BigDecimal departmentId);
 
-    // Search history by job
     List<JobHistory> findByJobId(String jobId);
 
-    // Search using employee and start date
     Optional<JobHistory> findByEmployeeIdAndStartDate(
             BigDecimal employeeId,
-            LocalDate startDate
-    );
-
-    // History between dates
-    List<JobHistory> findByStartDateBetween(
-            LocalDate fromDate,
-            LocalDate toDate
-    );
+            LocalDate startDate);
 }
